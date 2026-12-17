@@ -1,4 +1,4 @@
-import {profiles,resources,assigned,validCompleted,toggleTask,progress,visibleTasks} from "./model.mjs";
+import {profiles,resources,assigned,validCompleted,toggleTask,progress,visibleTasks,resetProgress} from "./model.mjs";
 const $=id=>document.getElementById(id), select=$("profile"), filter=$("filter");
 const key="employee-journey-v1";
 let saved={};
@@ -38,4 +38,11 @@ for(const resource of resources){
   const detail=document.createElement("span");detail.textContent=resource.description;
   button.append(title,detail);button.addEventListener("click",()=>{$("resource-title").textContent=resource.title;$("resource-body").textContent=resource.details;$("resource").showModal()});$("resources").append(button);
 }
+$("reset-progress").addEventListener("click",()=>{
+    $("reset-description").textContent="This clears completed tasks for "+profiles.find(p=>p.id===profileId).name+" only.";
+    $("reset-dialog").showModal();
+});
+$("cancel-reset").addEventListener("click",()=>$("reset-dialog").close());
+$("confirm-reset").addEventListener("click",()=>{saved=resetProgress(saved,profileId);persist();render();$("reset-dialog").close()});
+$("reset-dialog").addEventListener("close",()=>$("reset-progress").focus());
 select.addEventListener("change",()=>{profileId=select.value;filter.value="all";render()});filter.addEventListener("change",render);render();

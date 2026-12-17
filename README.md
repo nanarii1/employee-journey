@@ -1,5 +1,7 @@
 # Employee Journey
 
+![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=flat-square) ![HTML%20%2F%20CSS](https://img.shields.io/badge/HTML%20%2F%20CSS-1572B6?style=flat-square) [![CI](https://github.com/nanarii1/employee-journey/actions/workflows/test.yml/badge.svg)](https://github.com/nanarii1/employee-journey/actions/workflows/test.yml)
+
 A responsive employee onboarding front-end prototype that centralizes resources, personalized task checklists and individual progress.
 
 **HTML · CSS · Vanilla JavaScript (ES modules) · localStorage · Node.js tests**
@@ -12,6 +14,19 @@ A responsive employee onboarding front-end prototype that centralizes resources,
 - Progress updates instantly and is persisted separately for each profile.
 - View benefits, IT and team resources in accessible native dialogs.
 - Responsive layout, keyboard controls and reduced dependencies.
+
+
+### Progress and accessibility
+
+The portal announces updated progress, and includes a keyboard-operable confirmation dialog before resetting the selected fictional profile. The cancel path preserves state, and closing the dialog returns focus to the reset button.
+
+```mermaid
+flowchart LR
+    Profile[Demo profile] --> Model[Role-specific checklist]
+    Model --> UI[Accessible HTML interface]
+    UI --> Model
+    Model <--> Storage[Browser localStorage]
+```
 
 ## Run
 

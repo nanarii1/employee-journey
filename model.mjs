@@ -39,3 +39,8 @@ export function visibleTasks(profileId,completed,filter){
   const done=new Set(validCompleted(profileId,completed));
   return assigned(profileId).filter(t=>filter==="remaining"?!done.has(t.id):filter==="complete"?done.has(t.id):true);
 }
+
+export function resetProgress(data,profileId){
+  if(!profiles.some(p=>p.id===profileId))return {...data};
+  return {...data,[profileId]:[]};
+}
